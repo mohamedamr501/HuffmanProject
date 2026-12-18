@@ -1,8 +1,42 @@
 #include <stdio.h>
+#include <stdlib.h>
+
+struct TreeNode
+{
+	unsigned char character;         // 4 variables in tree node   \\change the unsieegned
+	int frequency;                   // Frequency of the character
+    struct TreeNode* left;
+    struct TreeNode* right;
+};
+
+
+struct listNode
+{
+	struct TreeNode* treeNode;
+	struct listNode* next;
+};
+
+
+
+struct TreeNode* createTreeNode(unsigned char character, int frequency) {
+
+
+	struct TreeNode* newNode = (struct TreeNode*)malloc(sizeof(struct TreeNode));
+	newNode->character = character;
+	newNode->frequency = frequency;
+	newNode->left = NULL;
+	newNode->right = NULL;
+	return newNode;
+
+}
+
+
+
 
 int main()
 {
     FILE* file = fopen("test.txt", "rb");
+
 
     if (file == NULL)
     {
@@ -14,9 +48,13 @@ int main()
         printf("File opened successfully.\n");
     }
 
+
+
     int freq[256] = { 0 };
 
     int c = fgetc(file);
+
+
 
     while (c != EOF)
     {
