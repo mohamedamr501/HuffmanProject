@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 struct TreeNode
 {
@@ -34,6 +35,7 @@ struct TreeNode* createTreeNode(unsigned char character, int frequency) {
 int checkArguments(int argc);
 int checkCommand(char* command);
 
+
 int main(int argc, char* argv[])
 {
     if (checkArguments(argc) == 0)
@@ -43,6 +45,11 @@ int main(int argc, char* argv[])
 
     if (checkCommand(argv[1]) == 0)
     {
+        return 1;
+    }
+    if (strcmp(argv[1], "-d") == 0)
+    {
+        printf("Decompression is not  applied yet.\n");
         return 1;
     }
 
