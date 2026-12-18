@@ -32,6 +32,7 @@ struct TreeNode* createTreeNode(unsigned char character, int frequency) {
 
 
 int checkArguments(int argc);
+int checkCommand(char* command);
 
 int main(int argc, char* argv[])
 {
@@ -39,6 +40,12 @@ int main(int argc, char* argv[])
     {
         return 1;
     }
+
+    if (checkCommand(argv[1]) == 0)
+    {
+        return 1;
+    }
+
     FILE* file = fopen("test.txt", "rb");
 
 

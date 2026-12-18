@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 void printguide(void)
 {
@@ -17,5 +18,18 @@ int checkArguments(int argc)
 	}
 	return 1;
  }
-
+int checkCommand(char* command)
+{
+	if (strcmp(command, "-c") == 0)
+	{
+		return 1;
+	}
+	if (strcmp(command, "-d") == 0)
+	{
+		return 1;
+	}
+	printf("Invalid command.\n");
+	printguide();
+	return 0;
+}
 
