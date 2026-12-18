@@ -31,10 +31,14 @@ struct TreeNode* createTreeNode(unsigned char character, int frequency) {
 }
 
 
+int checkArguments(int argc);
 
-
-int main()
+int main(int argc, char* argv[])
 {
+    if (checkArguments(argc) == 0)
+    {
+        return 1;
+    }
     FILE* file = fopen("test.txt", "rb");
 
 
