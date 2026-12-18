@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{3AFF8E46-8EF7-F00B-8697-C8994A062EF2}</ProjectGuid>
+ <ProjectGuid>{31aec590-d645-4ada-b891-910ba397cc00}</ProjectGuid>
     <RootNamespace>HuffmanProject</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
