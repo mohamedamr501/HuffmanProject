@@ -46,7 +46,7 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    FILE* file = fopen("test.txt", "rb");
+    FILE* file = fopen(argv[2], "rb");
 
 
     if (file == NULL)
