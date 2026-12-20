@@ -29,7 +29,13 @@ int compressFile(const char* inputFile, const char* outputFile)
 		return 1;
 	}
 
-
+	if (fwrite(freq, sizeof(int), 256, output) != 256)
+	{
+		printf("Error writing frequency table.\n");
+		fclose(input);
+		fclose(output);
+		return 1;
+	}
 	unsigned char buffer = 0;
 	int bitcount = 0;
 	int c;
@@ -47,7 +53,13 @@ int compressFile(const char* inputFile, const char* outputFile)
 
 			if (bitcount == 8)
 			{
-				fputc(buffer, output);
+				if (fputc(buffer, output) == EOF)
+				{
+					printf("Error writing compressed data.\n");
+					fclose(input);
+					fclose(output);
+					return 1;
+				}
 
 				buffer = 0;
 				bitcount = 0;
@@ -58,11 +70,29 @@ int compressFile(const char* inputFile, const char* outputFile)
 	if (bitcount > 0)
 	{
 		buffer <<= (8 - bitcount);
-		fputc(buffer, output);
+
+		if (fputc(buffer, output) == EOF)
+		{
+			printf("Error writing compressed data.\n");
+			fclose(input);
+			fclose(output);
+			return 1;
+		}
 	}
 
-	fclose(input);
-	fclose(output);
+	if (fclose(input) != 0)
+	{
+		printf("Error closing input file.\n");
+		fclose(output);
+		return 1;
+	}
+
+	if (fclose(output) != 0)
+	{
+		printf("Error closing output file.\n");
+		return 1;
+	}
+
 
 	return 0;
 }
