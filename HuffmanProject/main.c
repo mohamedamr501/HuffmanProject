@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "huffman.h"
+#include "compression.h"
 
 int checkArguments(int argc);
 int checkCommand(char* command);
@@ -22,7 +23,19 @@ int main(int argc, char* argv[])
         return 1;
     }
     char* filename = argv[2];
+    char compressedFile[1100];
+    char codesFile[1100];
 
+    snprintf(compressedFile, sizeof(compressedFile), "%s.com", filename);
+    snprintf(codesFile, sizeof(codesFile), "%s.cod", filename);
+
+    if (compressFile(filename, compressedFile, codesFile) != 0)
+    {
+        printf("Compression failed.\n");
+        return 1;
+    }
+
+    printf("Compression successful!\n");
     int freq[256] = { 0 };
     char codes[256][256] = { 0 };
 
