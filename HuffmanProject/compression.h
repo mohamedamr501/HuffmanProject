@@ -3,6 +3,6 @@
 
 #include "huffman.h"
 
-int compressFile(const char* inputFile, const char* outputFile);
+int compressFile(const char* inputFile,const char* compressedFile,const char* codesFile);
 
 #endif

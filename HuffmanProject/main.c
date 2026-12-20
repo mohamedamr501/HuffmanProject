@@ -16,9 +16,14 @@ int main()
     }
 
     filename[strcspn(filename, "\n")] = '\0';
-    char outputFile[] = "compressed.bin";
+    
+    
+    char compressedFile[1100];
+    char codesFile[1100];
+    snprintf(compressedFile, sizeof(compressedFile), "%s.com", filename);
+    snprintf(codesFile, sizeof(codesFile), "%s.cod", filename);
 
-    if (compressFile(filename, outputFile) != 0)
+    if (compressFile(filename, compressedFile, codesFile) != 0)
     {
         printf("Compression failed.\n");
         return 1;
