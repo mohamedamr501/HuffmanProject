@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "huffman.h"
+#include "compression.h"
 
 int main()
 {
@@ -15,6 +16,15 @@ int main()
     }
 
     filename[strcspn(filename, "\n")] = '\0';
+    char outputFile[] = "compressed.bin";
+
+    if (compressFile(filename, outputFile) != 0)
+    {
+        printf("Compression failed.\n");
+        return 1;
+    }
+
+    printf("Compression successful!\n");
 
     int freq[256] = { 0 };
     char codes[256][256] = { 0 };
