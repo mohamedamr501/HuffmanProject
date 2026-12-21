@@ -53,7 +53,7 @@ int main(int argc, char* argv[])
         if (snprintf(codesFile, sizeof(codesFile),
             "%s.cod", name) >= sizeof(codesFile) ||
             snprintf(outputFile, sizeof(outputFile),
-                "%s.dec", name) >= sizeof(outputFile))
+                "%s", name) >= sizeof(outputFile))
         {
             printf("Filename is too long.\n");
             return 1;
