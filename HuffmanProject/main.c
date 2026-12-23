@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -14,11 +15,12 @@ int main(int argc, char* argv[])
     {
         return 1;
     }
+
     if (checkCommand(argv[1]) == 0)
     {
         return 1;
     }
-   
+
     char* filename = argv[2];
     char compressedFile[1100];
     char codesFile[1100];
@@ -46,8 +48,14 @@ int main(int argc, char* argv[])
 
         name[len - 4] = '\0';
 
-        snprintf(codesFile, sizeof(codesFile), "%s.cod", name);
-        snprintf(outputFile, sizeof(outputFile), "%s", name);
+        if (snprintf(codesFile, sizeof(codesFile),
+            "%s.cod", name) >= sizeof(codesFile) ||
+            snprintf(outputFile, sizeof(outputFile),
+                "%s", name) >= sizeof(outputFile))
+        {
+            printf("Filename is too long.\n");
+            return 1;
+        }
 
         if (decompressFile(filename, codesFile, outputFile) != 0)
         {
@@ -61,8 +69,11 @@ int main(int argc, char* argv[])
         return 0;
     }
 
-    snprintf(compressedFile, sizeof(compressedFile), "%s.com", filename);
-    snprintf(codesFile, sizeof(codesFile), "%s.cod", filename);
+    snprintf(compressedFile, sizeof(compressedFile),
+        "%s.com", filename);
+
+    snprintf(codesFile, sizeof(codesFile),
+        "%s.cod", filename);
 
     if (compressFile(filename, compressedFile, codesFile) != 0)
     {
@@ -71,6 +82,7 @@ int main(int argc, char* argv[])
     }
 
     printf("Compression successful!\n");
+
     int freq[256] = { 0 };
     char codes[256][256] = { 0 };
 
