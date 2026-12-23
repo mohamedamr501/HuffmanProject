@@ -121,5 +121,39 @@ namespace HuffmanGUI
         {
 
         }
+
+
+
+        private void btnDecompress_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtFilePath.Text))
+            {
+                MessageBox.Show("Please select a compressed file first.");
+                return;
+            }
+
+            ProcessResult result = backend.DecompressFile(txtFilePath.Text);
+
+            if (result.Success)
+            {
+                MessageBox.Show(
+                    "Decompression successful!\n" + result.Output,
+                    "Success"
+                );
+            }
+            else
+            {
+                string errorMessage = string.IsNullOrWhiteSpace(result.Error)
+                    ? result.Output
+                    : result.Error + "\n" + result.Output;
+
+                MessageBox.Show(
+                    errorMessage,
+                    "Decompression Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
     }
 }

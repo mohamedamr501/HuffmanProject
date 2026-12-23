@@ -96,15 +96,44 @@ namespace HuffmanGUI.Backend
             return RunApplication("-c", filePath);
         }
 
+
         public ProcessResult DecompressFile(string filePath)
         {
+            if (string.IsNullOrWhiteSpace(filePath))
+            {
+                return CreateError("Please select a compressed file.");
+            }
+
             if (!File.Exists(filePath))
             {
                 return CreateError("Input file not found.");
             }
 
+            if (!Path.GetExtension(filePath).Equals(".com", StringComparison.OrdinalIgnoreCase))
+            {
+                return CreateError("Please select a .com file.");
+            }
+
+            string codesFile = Path.ChangeExtension(filePath, ".cod");
+
+            if (!File.Exists(codesFile))
+            {
+                return CreateError("Matching .cod file not found.");
+            }
+
+            string outputFile = Path.Combine(
+                Path.GetDirectoryName(filePath)!,
+                Path.GetFileNameWithoutExtension(filePath)
+            );
+
+            if (File.Exists(outputFile))
+            {
+                return CreateError("Output file already exists. Rename or move it first.");
+            }
+
             return RunApplication("-d", filePath);
         }
+
 
         public List<ProcessResult> CompressFolder(string folderPath)
         {

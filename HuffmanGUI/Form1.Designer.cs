@@ -20,6 +20,7 @@ namespace HuffmanGUI
             btnCompress = new Button();
             btnBrowseFolder = new Button();
             btnCompressFolder = new Button();
+            btnDecompress = new Button();
             SuspendLayout();
             // 
             // btnBrowse
@@ -70,11 +71,22 @@ namespace HuffmanGUI
             btnCompressFolder.UseVisualStyleBackColor = true;
             btnCompressFolder.Click += btnCompressFolder_Click;
             // 
+            // btnDecompress
+            // 
+            btnDecompress.Location = new Point(360, 322);
+            btnDecompress.Name = "btnDecompress";
+            btnDecompress.Size = new Size(94, 29);
+            btnDecompress.TabIndex = 5;
+            btnDecompress.Text = "Decompress";
+            btnDecompress.UseVisualStyleBackColor = true;
+            btnDecompress.Click += btnDecompress_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnDecompress);
             Controls.Add(btnCompressFolder);
             Controls.Add(btnBrowseFolder);
             Controls.Add(btnCompress);
@@ -92,5 +104,6 @@ namespace HuffmanGUI
         private Button btnCompress;
         private Button btnBrowseFolder;
         private Button btnCompressFolder;
+        private Button btnDecompress;
     }
 }
