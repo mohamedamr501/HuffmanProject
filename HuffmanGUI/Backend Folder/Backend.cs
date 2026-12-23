@@ -23,6 +23,14 @@ namespace HuffmanGUI.Backend
                 return result;
             }
 
+            if (string.IsNullOrWhiteSpace(filePath))
+            {
+                result.Success = false;
+                result.Error = "File path cannot be empty.";
+                result.ExitCode = -1;
+                return result;
+            }
+
             ProcessStartInfo startInfo = new ProcessStartInfo();
 
             startInfo.FileName = exePath;
@@ -62,11 +70,39 @@ namespace HuffmanGUI.Backend
 
         public ProcessResult CompressFile(string filePath)
         {
+            if (!File.Exists(filePath))
+            {
+                return CreateError("Input file not found.");
+            }
+
+            string outputDirectory = Path.GetDirectoryName(filePath);
+
+            if (string.IsNullOrWhiteSpace(outputDirectory) ||
+                !Directory.Exists(outputDirectory))
+            {
+                return CreateError("Output directory not found.");
+            }
+
+            string compressedFile = filePath + ".com";
+            string codesFile = filePath + ".cod";
+
+            if (File.Exists(compressedFile) || File.Exists(codesFile))
+            {
+                return CreateError(
+                    "Compression output already exists. Rename or move the existing output files first."
+                );
+            }
+
             return RunApplication("-c", filePath);
         }
 
         public ProcessResult DecompressFile(string filePath)
         {
+            if (!File.Exists(filePath))
+            {
+                return CreateError("Input file not found.");
+            }
+
             return RunApplication("-d", filePath);
         }
 
@@ -74,35 +110,51 @@ namespace HuffmanGUI.Backend
         {
             List<ProcessResult> results = new List<ProcessResult>();
 
-            if (!Directory.Exists(folderPath))
+            if (string.IsNullOrWhiteSpace(folderPath) ||
+                !Directory.Exists(folderPath))
             {
-                results.Add(new ProcessResult
-                {
-                    Success = false,
-                    ExitCode = -1,
-                    Error = "Folder not found."
-                });
-
+                results.Add(CreateError("Folder not found."));
                 return results;
             }
 
-            string[] files = Directory.GetFiles(folderPath);
-
-            foreach (string file in files)
+            try
             {
-                string extension = Path.GetExtension(file);
+                string[] files = Directory.GetFiles(folderPath);
 
-                if (extension.Equals(".com", StringComparison.OrdinalIgnoreCase) ||
-                    extension.Equals(".cod", StringComparison.OrdinalIgnoreCase))
+                foreach (string file in files)
                 {
-                    continue;
+                    string extension = Path.GetExtension(file);
+
+                    if (extension.Equals(".com", StringComparison.OrdinalIgnoreCase) ||
+                        extension.Equals(".cod", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    results.Add(CompressFile(file));
                 }
 
-                ProcessResult result = CompressFile(file);
-                results.Add(result);
+                if (results.Count == 0)
+                {
+                    results.Add(CreateError("No files found to compress."));
+                }
+            }
+            catch (Exception ex)
+            {
+                results.Add(CreateError(ex.Message));
             }
 
             return results;
+        }
+
+        private ProcessResult CreateError(string message)
+        {
+            return new ProcessResult
+            {
+                Success = false,
+                ExitCode = -1,
+                Error = message
+            };
         }
     }
 

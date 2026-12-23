@@ -24,7 +24,7 @@ namespace HuffmanGUI
             // 
             // btnBrowse
             // 
-            btnBrowse.Location = new Point(338, 203);
+            btnBrowse.Location = new Point(289, 205);
             btnBrowse.Name = "btnBrowse";
             btnBrowse.Size = new Size(94, 29);
             btnBrowse.TabIndex = 0;
@@ -34,7 +34,7 @@ namespace HuffmanGUI
             // 
             // txtFilePath
             // 
-            txtFilePath.Location = new Point(87, 166);
+            txtFilePath.Location = new Point(342, 148);
             txtFilePath.Name = "txtFilePath";
             txtFilePath.ReadOnly = true;
             txtFilePath.Size = new Size(125, 27);
@@ -42,7 +42,7 @@ namespace HuffmanGUI
             // 
             // btnCompress
             // 
-            btnCompress.Location = new Point(281, 258);
+            btnCompress.Location = new Point(289, 258);
             btnCompress.Name = "btnCompress";
             btnCompress.Size = new Size(94, 29);
             btnCompress.TabIndex = 2;
@@ -52,9 +52,9 @@ namespace HuffmanGUI
             // 
             // btnBrowseFolder
             // 
-            btnBrowseFolder.Location = new Point(515, 267);
+            btnBrowseFolder.Location = new Point(440, 205);
             btnBrowseFolder.Name = "btnBrowseFolder";
-            btnBrowseFolder.Size = new Size(94, 29);
+            btnBrowseFolder.Size = new Size(113, 29);
             btnBrowseFolder.TabIndex = 3;
             btnBrowseFolder.Text = "Browse Folder";
             btnBrowseFolder.UseVisualStyleBackColor = true;
@@ -62,9 +62,9 @@ namespace HuffmanGUI
             // 
             // btnCompressFolder
             // 
-            btnCompressFolder.Location = new Point(345, 329);
+            btnCompressFolder.Location = new Point(427, 258);
             btnCompressFolder.Name = "btnCompressFolder";
-            btnCompressFolder.Size = new Size(94, 29);
+            btnCompressFolder.Size = new Size(144, 29);
             btnCompressFolder.TabIndex = 4;
             btnCompressFolder.Text = "Compress Folder";
             btnCompressFolder.UseVisualStyleBackColor = true;
@@ -82,6 +82,7 @@ namespace HuffmanGUI
             Controls.Add(btnBrowse);
             Name = "Form1";
             Text = "Huffman Compression";
+            Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }

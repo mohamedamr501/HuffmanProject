@@ -1,19 +1,20 @@
-using System.Diagnostics;
-using System.IO;
-using HuffmanGUI.Backend;
+
+using System;
 using System.Collections.Generic;
+using System.Windows.Forms;
+using HuffmanGUI.Backend;
 
 namespace HuffmanGUI
 {
     public partial class Form1 : Form
     {
+        private HuffmanGUI.Backend.Backend backend =
+            new HuffmanGUI.Backend.Backend();
+
         public Form1()
         {
             InitializeComponent();
         }
-
-        private HuffmanGUI.Backend.Backend backend =
-          new HuffmanGUI.Backend.Backend();
 
         private void btnBrowse_Click(object sender, EventArgs e)
         {
@@ -28,9 +29,6 @@ namespace HuffmanGUI
             }
         }
 
-
-
-
         private void btnCompress_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtFilePath.Text))
@@ -39,9 +37,7 @@ namespace HuffmanGUI
                 return;
             }
 
-            string inputFile = txtFilePath.Text;
-
-            ProcessResult result = backend.CompressFile(inputFile);
+            ProcessResult result = backend.CompressFile(txtFilePath.Text);
 
             if (result.Success)
             {
@@ -62,50 +58,6 @@ namespace HuffmanGUI
             }
         }
 
-
-        private void btnCompressFolder_Click(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(txtFilePath.Text))
-            {
-                MessageBox.Show("Please select a folder first.");
-                return;
-            }
-
-            string folderPath = txtFilePath.Text;
-
-            List<ProcessResult> results = backend.CompressFolder(folderPath);
-
-            int successful = 0;
-            int failed = 0;
-
-            foreach (ProcessResult result in results)
-            {
-                if (result.Success)
-                {
-                    successful++;
-                }
-                else
-                {
-                    failed++;
-                }
-            }
-
-            if (results.Count == 0)
-            {
-                MessageBox.Show("No files found to compress.");
-                return;
-            }
-
-            MessageBox.Show(
-                "Folder compression completed.\n\n" +
-                "Successful: " + successful + "\n" +
-                "Failed: " + failed,
-                "Compression Results"
-            );
-        }
-
-
-
         private void btnBrowseFolder_Click(object sender, EventArgs e)
         {
             using (FolderBrowserDialog folderDialog = new FolderBrowserDialog())
@@ -119,5 +71,55 @@ namespace HuffmanGUI
             }
         }
 
+        private void btnCompressFolder_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtFilePath.Text))
+            {
+                MessageBox.Show("Please select a folder first.");
+                return;
+            }
+
+            List<ProcessResult> results =
+                backend.CompressFolder(txtFilePath.Text);
+
+            int successful = 0;
+            int failed = 0;
+            string details = "";
+
+            foreach (ProcessResult result in results)
+            {
+                if (result.Success)
+                {
+                    successful++;
+                }
+                else
+                {
+                    failed++;
+
+                    details +=
+                        "Exit Code: " + result.ExitCode + "\n" +
+                        "Error: " + result.Error + "\n" +
+                        "Output: " + result.Output + "\n\n";
+                }
+            }
+
+            if (results.Count == 0)
+            {
+                MessageBox.Show("No files found to compress.");
+                return;
+            }
+
+            MessageBox.Show(
+                "Successful: " + successful + "\n" +
+                "Failed: " + failed + "\n\n" +
+                details,
+                "Compression Results"
+            );
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
