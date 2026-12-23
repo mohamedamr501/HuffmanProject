@@ -8,6 +8,7 @@ namespace HuffmanGUI
         }
 
 
+
         private void btnBrowse_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
@@ -17,11 +18,10 @@ namespace HuffmanGUI
 
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                MessageBox.Show(
-                    "Selected file: " + openFileDialog.FileName
-                );
+                txtFilePath.Text = openFileDialog.FileName;
             }
         }
+
 
     }
 }
