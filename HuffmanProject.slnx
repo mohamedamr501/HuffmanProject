@@ -5,5 +5,5 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="HuffmanGUI/HuffmanGUI.csproj" Id="3c4011d8-8c0b-40db-95bc-5e5ea471e433" />
-  <Project Path="HuffmanProject/HuffmanProject.vcxproj" Id="31aec590-d645-4ada-b891-910ba397cc00" />
+  <Project Path="HuffmanProject/HuffmanProject.vcxproj" />
 </Solution>
