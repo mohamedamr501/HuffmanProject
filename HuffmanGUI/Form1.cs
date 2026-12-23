@@ -21,5 +21,34 @@ namespace HuffmanGUI
         {
 
         }
+
+        private void btnBrowse_Click(object sender, EventArgs e)
+        {
+            if (rbFile.Checked)
+            {
+                OpenFileDialog file = new OpenFileDialog();
+                if (file.ShowDialog() == DialogResult.OK)
+                {
+                    txtInputPath.Text = file.FileName;
+                }
+            }
+            else
+            {
+                FolderBrowserDialog folder = new FolderBrowserDialog();
+                if (folder.ShowDialog() == DialogResult.OK)
+                {
+                    txtInputPath.Text = folder.SelectedPath;
+                }
+            }
+        }
+
+        private void btnOutputBrowse_Click(object sender, EventArgs e)
+        {
+            FolderBrowserDialog folder = new FolderBrowserDialog();
+            if (folder.ShowDialog() == DialogResult.OK)
+            {
+                txtOutputPath.Text = folder.SelectedPath;
+            }   
+        }
     }
 }

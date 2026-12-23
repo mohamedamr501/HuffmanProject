@@ -97,6 +97,7 @@
             btnBrowse.TabIndex = 4;
             btnBrowse.Text = "Browse";
             btnBrowse.UseVisualStyleBackColor = true;
+            btnBrowse.Click += btnBrowse_Click;
             // 
             // txtOutputPath
             // 
@@ -116,6 +117,7 @@
             btnOutputBrowse.TabIndex = 6;
             btnOutputBrowse.Text = "Browse";
             btnOutputBrowse.UseVisualStyleBackColor = true;
+            btnOutputBrowse.Click += btnOutputBrowse_Click;
             // 
             // lblOutput
             // 
