@@ -1,6 +1,6 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Diagnostics;
 using System.IO;
 
@@ -9,13 +9,18 @@ namespace HuffmanGUI.Backend
     internal class Backend
     {
         private string exePath =
-    @"D:\youssef\Data structure\GUI huffman project\x64\Debug\Application.exe";
+            @"D:\youssef\Data structure\GUI huffman project\x64\Debug\Application.exe";
 
-        public bool RunApplication(string command, string filePath)
+        public ProcessResult RunApplication(string command, string filePath)
         {
+            ProcessResult result = new ProcessResult();
+
             if (!File.Exists(exePath))
             {
-                return false;
+                result.Success = false;
+                result.Error = "Application.exe not found.";
+                result.ExitCode = -1;
+                return result;
             }
 
             ProcessStartInfo startInfo = new ProcessStartInfo();
@@ -29,18 +34,83 @@ namespace HuffmanGUI.Backend
             startInfo.RedirectStandardOutput = true;
             startInfo.RedirectStandardError = true;
 
-            using (Process process = new Process())
+            try
             {
-                process.StartInfo = startInfo;
-                process.Start();
+                using (Process process = new Process())
+                {
+                    process.StartInfo = startInfo;
+                    process.Start();
 
-                string output = process.StandardOutput.ReadToEnd();
-                string error = process.StandardError.ReadToEnd();
+                    result.Output = process.StandardOutput.ReadToEnd();
+                    result.Error = process.StandardError.ReadToEnd();
 
-                process.WaitForExit();
+                    process.WaitForExit();
 
-                return process.ExitCode == 0;
+                    result.ExitCode = process.ExitCode;
+                    result.Success = process.ExitCode == 0;
+                }
             }
+            catch (Exception ex)
+            {
+                result.Success = false;
+                result.ExitCode = -1;
+                result.Error = ex.Message;
+            }
+
+            return result;
         }
+
+        public ProcessResult CompressFile(string filePath)
+        {
+            return RunApplication("-c", filePath);
+        }
+
+        public ProcessResult DecompressFile(string filePath)
+        {
+            return RunApplication("-d", filePath);
+        }
+
+        public List<ProcessResult> CompressFolder(string folderPath)
+        {
+            List<ProcessResult> results = new List<ProcessResult>();
+
+            if (!Directory.Exists(folderPath))
+            {
+                results.Add(new ProcessResult
+                {
+                    Success = false,
+                    ExitCode = -1,
+                    Error = "Folder not found."
+                });
+
+                return results;
+            }
+
+            string[] files = Directory.GetFiles(folderPath);
+
+            foreach (string file in files)
+            {
+                string extension = Path.GetExtension(file);
+
+                if (extension.Equals(".com", StringComparison.OrdinalIgnoreCase) ||
+                    extension.Equals(".cod", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                ProcessResult result = CompressFile(file);
+                results.Add(result);
+            }
+
+            return results;
+        }
+    }
+
+    internal class ProcessResult
+    {
+        public bool Success { get; set; }
+        public int ExitCode { get; set; }
+        public string Output { get; set; } = "";
+        public string Error { get; set; } = "";
     }
 }

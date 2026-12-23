@@ -18,6 +18,8 @@ namespace HuffmanGUI
             btnBrowse = new Button();
             txtFilePath = new TextBox();
             btnCompress = new Button();
+            btnBrowseFolder = new Button();
+            btnCompressFolder = new Button();
             SuspendLayout();
             // 
             // btnBrowse
@@ -48,11 +50,33 @@ namespace HuffmanGUI
             btnCompress.UseVisualStyleBackColor = true;
             btnCompress.Click += btnCompress_Click;
             // 
+            // btnBrowseFolder
+            // 
+            btnBrowseFolder.Location = new Point(515, 267);
+            btnBrowseFolder.Name = "btnBrowseFolder";
+            btnBrowseFolder.Size = new Size(94, 29);
+            btnBrowseFolder.TabIndex = 3;
+            btnBrowseFolder.Text = "Browse Folder";
+            btnBrowseFolder.UseVisualStyleBackColor = true;
+            btnBrowseFolder.Click += btnBrowseFolder_Click;
+            // 
+            // btnCompressFolder
+            // 
+            btnCompressFolder.Location = new Point(345, 329);
+            btnCompressFolder.Name = "btnCompressFolder";
+            btnCompressFolder.Size = new Size(94, 29);
+            btnCompressFolder.TabIndex = 4;
+            btnCompressFolder.Text = "Compress Folder";
+            btnCompressFolder.UseVisualStyleBackColor = true;
+            btnCompressFolder.Click += btnCompressFolder_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnCompressFolder);
+            Controls.Add(btnBrowseFolder);
             Controls.Add(btnCompress);
             Controls.Add(txtFilePath);
             Controls.Add(btnBrowse);
@@ -65,5 +89,7 @@ namespace HuffmanGUI
         private Button btnBrowse;
         private TextBox txtFilePath;
         private Button btnCompress;
+        private Button btnBrowseFolder;
+        private Button btnCompressFolder;
     }
 }

@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.IO;
+using HuffmanGUI.Backend;
+using System.Collections.Generic;
 
 namespace HuffmanGUI
 {
@@ -10,7 +12,8 @@ namespace HuffmanGUI
             InitializeComponent();
         }
 
-
+        private HuffmanGUI.Backend.Backend backend =
+          new HuffmanGUI.Backend.Backend();
 
         private void btnBrowse_Click(object sender, EventArgs e)
         {
@@ -25,43 +28,96 @@ namespace HuffmanGUI
             }
         }
 
-       
 
 
-private void btnCompress_Click(object sender, EventArgs e)
+
+        private void btnCompress_Click(object sender, EventArgs e)
         {
-            // Check if the user selected a file
             if (string.IsNullOrWhiteSpace(txtFilePath.Text))
             {
                 MessageBox.Show("Please select a file first.");
                 return;
             }
 
-            // Get the selected file path
             string inputFile = txtFilePath.Text;
 
-            // Get the path of the C++ application
-            string exePath = @"D:\youssef\Data structure\GUI huffman project\x64\Debug\Application.exe";
+            ProcessResult result = backend.CompressFile(inputFile);
 
-            // Check if the EXE exists
-            if (!File.Exists(exePath))
+            if (result.Success)
             {
-                MessageBox.Show("Cannot find Application.exe");
+                MessageBox.Show(
+                    "Compression completed successfully!\n\n" + result.Output,
+                    "Success"
+                );
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Compression failed!\n\n" +
+                    "Exit Code: " + result.ExitCode + "\n" +
+                    "Error: " + result.Error + "\n" +
+                    "Output: " + result.Output,
+                    "Error"
+                );
+            }
+        }
+
+
+        private void btnCompressFolder_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtFilePath.Text))
+            {
+                MessageBox.Show("Please select a folder first.");
                 return;
             }
 
-            // Run the compression program
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = exePath,
-                Arguments = $"-c \"{inputFile}\"",
-                UseShellExecute = false,
-                CreateNoWindow = true
-            });
+            string folderPath = txtFilePath.Text;
 
-            MessageBox.Show("Compression command executed!");
+            List<ProcessResult> results = backend.CompressFolder(folderPath);
+
+            int successful = 0;
+            int failed = 0;
+
+            foreach (ProcessResult result in results)
+            {
+                if (result.Success)
+                {
+                    successful++;
+                }
+                else
+                {
+                    failed++;
+                }
+            }
+
+            if (results.Count == 0)
+            {
+                MessageBox.Show("No files found to compress.");
+                return;
+            }
+
+            MessageBox.Show(
+                "Folder compression completed.\n\n" +
+                "Successful: " + successful + "\n" +
+                "Failed: " + failed,
+                "Compression Results"
+            );
+        }
+
+
+
+        private void btnBrowseFolder_Click(object sender, EventArgs e)
+        {
+            using (FolderBrowserDialog folderDialog = new FolderBrowserDialog())
+            {
+                folderDialog.Description = "Select a folder to compress";
+
+                if (folderDialog.ShowDialog() == DialogResult.OK)
+                {
+                    txtFilePath.Text = folderDialog.SelectedPath;
+                }
+            }
         }
 
     }
 }
-
