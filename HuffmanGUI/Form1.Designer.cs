@@ -141,7 +141,7 @@ namespace HuffmanGUI
             button2.TabIndex = 9;
             button2.Text = "Compress";
             button2.UseVisualStyleBackColor = false;
-         button2.Click += btnCompress_Click;
+            button2.Click += button2_Click;
             // 
             // lblStatus
             // 

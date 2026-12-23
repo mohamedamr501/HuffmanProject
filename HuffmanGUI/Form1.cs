@@ -70,7 +70,7 @@ if (rbFile.Checked)
                 return;
             }
 
-            ProcessResult result = backend.CompressFile(txtInputPath.Text);
+            ProcessResult result = backend.CompressFile(txtInputPath.Text, txtOutputPath.Text);
 
             if (result.Success)
             {
@@ -113,7 +113,7 @@ if (rbFile.Checked)
             }
 
             List<ProcessResult> results =
-                backend.CompressFolder(txtInputPath.Text);
+               backend.CompressFolder(txtInputPath.Text, txtOutputPath.Text);
 
             int successful = 0;
             int failed = 0;
@@ -165,7 +165,7 @@ if (string.IsNullOrWhiteSpace(txtInputPath.Text))
                 return;
             }
 
-            ProcessResult result = backend.DecompressFile(txtInputPath.Text);
+            ProcessResult result = backend.DecompressFile(txtInputPath.Text, txtOutputPath.Text);
 
             if (result.Success)
             {
