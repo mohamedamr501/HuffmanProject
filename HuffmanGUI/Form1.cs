@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.IO;
+
 namespace HuffmanGUI
 {
     public partial class Form1 : Form
@@ -22,6 +25,43 @@ namespace HuffmanGUI
             }
         }
 
+       
+
+
+private void btnCompress_Click(object sender, EventArgs e)
+        {
+            // Check if the user selected a file
+            if (string.IsNullOrWhiteSpace(txtFilePath.Text))
+            {
+                MessageBox.Show("Please select a file first.");
+                return;
+            }
+
+            // Get the selected file path
+            string inputFile = txtFilePath.Text;
+
+            // Get the path of the C++ application
+            string exePath = @"D:\youssef\Data structure\GUI huffman project\x64\Debug\Application.exe";
+
+            // Check if the EXE exists
+            if (!File.Exists(exePath))
+            {
+                MessageBox.Show("Cannot find Application.exe");
+                return;
+            }
+
+            // Run the compression program
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = exePath,
+                Arguments = $"-c \"{inputFile}\"",
+                UseShellExecute = false,
+                CreateNoWindow = true
+            });
+
+            MessageBox.Show("Compression command executed!");
+        }
 
     }
 }
+
