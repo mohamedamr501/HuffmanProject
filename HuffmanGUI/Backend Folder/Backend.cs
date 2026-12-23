@@ -1,0 +1,197 @@
+﻿
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+
+namespace HuffmanGUI.Backend
+{
+    internal class Backend
+    {
+        private string exePath =
+            @"D:\youssef\Data structure\GUI huffman project\x64\Debug\Application.exe";
+
+        public ProcessResult RunApplication(string command, string filePath)
+        {
+            ProcessResult result = new ProcessResult();
+
+            if (!File.Exists(exePath))
+            {
+                result.Success = false;
+                result.Error = "Application.exe not found.";
+                result.ExitCode = -1;
+                return result;
+            }
+
+            if (string.IsNullOrWhiteSpace(filePath))
+            {
+                result.Success = false;
+                result.Error = "File path cannot be empty.";
+                result.ExitCode = -1;
+                return result;
+            }
+
+            ProcessStartInfo startInfo = new ProcessStartInfo();
+
+            startInfo.FileName = exePath;
+            startInfo.ArgumentList.Add(command);
+            startInfo.ArgumentList.Add(filePath);
+
+            startInfo.UseShellExecute = false;
+            startInfo.CreateNoWindow = true;
+            startInfo.RedirectStandardOutput = true;
+            startInfo.RedirectStandardError = true;
+
+            try
+            {
+                using (Process process = new Process())
+                {
+                    process.StartInfo = startInfo;
+                    process.Start();
+
+                    result.Output = process.StandardOutput.ReadToEnd();
+                    result.Error = process.StandardError.ReadToEnd();
+
+                    process.WaitForExit();
+
+                    result.ExitCode = process.ExitCode;
+                    result.Success = process.ExitCode == 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                result.Success = false;
+                result.ExitCode = -1;
+                result.Error = ex.Message;
+            }
+
+            return result;
+        }
+
+        public ProcessResult CompressFile(string filePath)
+        {
+            if (!File.Exists(filePath))
+            {
+                return CreateError("Input file not found.");
+            }
+
+            string outputDirectory = Path.GetDirectoryName(filePath);
+
+            if (string.IsNullOrWhiteSpace(outputDirectory) ||
+                !Directory.Exists(outputDirectory))
+            {
+                return CreateError("Output directory not found.");
+            }
+
+            string compressedFile = filePath + ".com";
+            string codesFile = filePath + ".cod";
+
+            if (File.Exists(compressedFile) || File.Exists(codesFile))
+            {
+                return CreateError(
+                    "Compression output already exists. Rename or move the existing output files first."
+                );
+            }
+
+            return RunApplication("-c", filePath);
+        }
+
+
+        public ProcessResult DecompressFile(string filePath)
+        {
+            if (string.IsNullOrWhiteSpace(filePath))
+            {
+                return CreateError("Please select a compressed file.");
+            }
+
+            if (!File.Exists(filePath))
+            {
+                return CreateError("Input file not found.");
+            }
+
+            if (!Path.GetExtension(filePath).Equals(".com", StringComparison.OrdinalIgnoreCase))
+            {
+                return CreateError("Please select a .com file.");
+            }
+
+            string codesFile = Path.ChangeExtension(filePath, ".cod");
+
+            if (!File.Exists(codesFile))
+            {
+                return CreateError("Matching .cod file not found.");
+            }
+
+            string outputFile = Path.Combine(
+                Path.GetDirectoryName(filePath)!,
+                Path.GetFileNameWithoutExtension(filePath)
+            );
+
+            if (File.Exists(outputFile))
+            {
+                return CreateError("Output file already exists. Rename or move it first.");
+            }
+
+            return RunApplication("-d", filePath);
+        }
+
+
+        public List<ProcessResult> CompressFolder(string folderPath)
+        {
+            List<ProcessResult> results = new List<ProcessResult>();
+
+            if (string.IsNullOrWhiteSpace(folderPath) ||
+                !Directory.Exists(folderPath))
+            {
+                results.Add(CreateError("Folder not found."));
+                return results;
+            }
+
+            try
+            {
+                string[] files = Directory.GetFiles(folderPath);
+
+                foreach (string file in files)
+                {
+                    string extension = Path.GetExtension(file);
+
+                    if (extension.Equals(".com", StringComparison.OrdinalIgnoreCase) ||
+                        extension.Equals(".cod", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    results.Add(CompressFile(file));
+                }
+
+                if (results.Count == 0)
+                {
+                    results.Add(CreateError("No files found to compress."));
+                }
+            }
+            catch (Exception ex)
+            {
+                results.Add(CreateError(ex.Message));
+            }
+
+            return results;
+        }
+
+        private ProcessResult CreateError(string message)
+        {
+            return new ProcessResult
+            {
+                Success = false,
+                ExitCode = -1,
+                Error = message
+            };
+        }
+    }
+
+    internal class ProcessResult
+    {
+        public bool Success { get; set; }
+        public int ExitCode { get; set; }
+        public string Output { get; set; } = "";
+        public string Error { get; set; } = "";
+    }
+}

@@ -1,0 +1,5 @@
+﻿Build started at 12:31 PM...
+1>------ Build started: Project: HuffmanGUI, Configuration: Debug Any CPU ------
+1>  HuffmanGUI -> D:\youssef\Data structure\GUI huffman project\HuffmanGUI\bin\Debug\net10.0-windows\HuffmanGUI.dll
+========== Build: 1 succeeded, 0 failed, 1 up-to-date, 0 skipped ==========
+========== Build completed at 12:31 PM and took 00.972 seconds ==========

@@ -1,33 +1,21 @@
-﻿namespace HuffmanGUI
+﻿
+namespace HuffmanGUI
 {
     partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
+
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
+
             label1 = new Label();
             rbFile = new RadioButton();
             rbFolder = new RadioButton();
@@ -140,6 +128,7 @@
             Compress.TabIndex = 8;
             Compress.Text = "Decompress";
             Compress.UseVisualStyleBackColor = false;
+          Compress.Click += btnDecompress_Click;
             // 
             // button2
             // 
@@ -152,7 +141,7 @@
             button2.TabIndex = 9;
             button2.Text = "Compress";
             button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
+         button2.Click += btnCompress_Click;
             // 
             // lblStatus
             // 
@@ -192,8 +181,7 @@
             PerformLayout();
         }
 
-        #endregion
-
+    
         private Label label1;
         private RadioButton rbFile;
         private RadioButton rbFolder;
