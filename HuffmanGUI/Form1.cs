@@ -16,28 +16,61 @@ namespace HuffmanGUI
             InitializeComponent();
         }
 
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButton1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+private void button2_Click(object sender, EventArgs e)
+{
+if (rbFile.Checked)
+  btnCompress_Click(sender, e);
+  else
+    btnCompressFolder_Click(sender, e);
+}
+
         private void btnBrowse_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.Title = "Select a file";
-            openFileDialog.Filter = "All Files (*.*)|*.*";
-
-            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            if (rbFile.Checked)
             {
-                txtFilePath.Text = openFileDialog.FileName;
+                OpenFileDialog file = new OpenFileDialog();
+                if (file.ShowDialog() == DialogResult.OK)
+                {
+                    txtInputPath.Text = file.FileName;
+                }
+            }
+            else
+            {
+                FolderBrowserDialog folder = new FolderBrowserDialog();
+                if (folder.ShowDialog() == DialogResult.OK)
+                {
+                    txtInputPath.Text = folder.SelectedPath;
+                }
             }
         }
 
+        private void btnOutputBrowse_Click(object sender, EventArgs e)
+        {
+            FolderBrowserDialog folder = new FolderBrowserDialog();
+            if (folder.ShowDialog() == DialogResult.OK)
+            {
+                txtOutputPath.Text = folder.SelectedPath;
+            }   
+        }
         private void btnCompress_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtFilePath.Text))
+            if (string.IsNullOrWhiteSpace(txtInputPath.Text))
             {
                 MessageBox.Show("Please select a file first.");
                 return;
             }
 
-            ProcessResult result = backend.CompressFile(txtFilePath.Text);
+            ProcessResult result = backend.CompressFile(txtInputPath.Text, txtOutputPath.Text);
 
             if (result.Success)
             {
@@ -66,21 +99,21 @@ namespace HuffmanGUI
 
                 if (folderDialog.ShowDialog() == DialogResult.OK)
                 {
-                    txtFilePath.Text = folderDialog.SelectedPath;
+                    txtInputPath.Text = folderDialog.SelectedPath;
                 }
             }
         }
 
         private void btnCompressFolder_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtFilePath.Text))
+            if (string.IsNullOrWhiteSpace(txtInputPath.Text))
             {
                 MessageBox.Show("Please select a folder first.");
                 return;
             }
 
             List<ProcessResult> results =
-                backend.CompressFolder(txtFilePath.Text);
+               backend.CompressFolder(txtInputPath.Text, txtOutputPath.Text);
 
             int successful = 0;
             int failed = 0;
@@ -126,13 +159,13 @@ namespace HuffmanGUI
 
         private void btnDecompress_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtFilePath.Text))
+if (string.IsNullOrWhiteSpace(txtInputPath.Text))
             {
                 MessageBox.Show("Please select a compressed file first.");
                 return;
             }
 
-            ProcessResult result = backend.DecompressFile(txtFilePath.Text);
+            ProcessResult result = backend.DecompressFile(txtInputPath.Text, txtOutputPath.Text);
 
             if (result.Success)
             {

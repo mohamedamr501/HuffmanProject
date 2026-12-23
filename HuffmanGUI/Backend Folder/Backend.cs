@@ -8,8 +8,9 @@ namespace HuffmanGUI.Backend
 {
     internal class Backend
     {
-        private string exePath =
-            @"D:\youssef\Data structure\GUI huffman project\x64\Debug\Application.exe";
+        private string exePath = Path.GetFullPath(
+     Path.Combine(AppContext.BaseDirectory,
+     @"..\..\..\..\x64\Debug\Application.exe"));
 
         public ProcessResult RunApplication(string command, string filePath)
         {
@@ -68,15 +69,17 @@ namespace HuffmanGUI.Backend
             return result;
         }
 
-        public ProcessResult CompressFile(string filePath)
+        public ProcessResult CompressFile(string filePath, string outputPath = "")
+
         {
             if (!File.Exists(filePath))
             {
                 return CreateError("Input file not found.");
             }
 
-            string outputDirectory = Path.GetDirectoryName(filePath);
-
+            string? outputDirectory = string.IsNullOrWhiteSpace(outputPath)
+      ? Path.GetDirectoryName(filePath)
+      : outputPath;
             if (string.IsNullOrWhiteSpace(outputDirectory) ||
                 !Directory.Exists(outputDirectory))
             {
@@ -92,12 +95,37 @@ namespace HuffmanGUI.Backend
                     "Compression output already exists. Rename or move the existing output files first."
                 );
             }
+            string finalCompressed = Path.Combine(outputDirectory,
+    Path.GetFileName(compressedFile));
 
-            return RunApplication("-c", filePath);
+            string finalCodes = Path.Combine(outputDirectory,
+                Path.GetFileName(codesFile));
+            ProcessResult result = RunApplication("-c", filePath);
+            if (!result.Success)
+            {
+                return result;
+            }
+            if (compressedFile != finalCompressed)
+            {
+                if (File.Exists(finalCompressed) || File.Exists(finalCodes))
+                {
+                    return CreateError("Output files already exist.");
+                }
+                try
+                {
+                    File.Move(compressedFile, finalCompressed);
+                    File.Move(codesFile, finalCodes);
+                }
+                catch (Exception ex)
+                {
+                    return CreateError(ex.Message);
+                }
+            }
+            return result;
         }
 
 
-        public ProcessResult DecompressFile(string filePath)
+        public ProcessResult DecompressFile(string filePath, string outputPath = "")
         {
             if (string.IsNullOrWhiteSpace(filePath))
             {
@@ -125,17 +153,40 @@ namespace HuffmanGUI.Backend
                 Path.GetDirectoryName(filePath)!,
                 Path.GetFileNameWithoutExtension(filePath)
             );
-
-            if (File.Exists(outputFile))
+            string finalOutputFile = string.IsNullOrWhiteSpace(outputPath)
+    ? outputFile
+    : Path.Combine(outputPath, Path.GetFileName(outputFile));
+            if (File.Exists(outputFile) || File.Exists(finalOutputFile))
             {
                 return CreateError("Output file already exists. Rename or move it first.");
             }
 
-            return RunApplication("-d", filePath);
+            ProcessResult result = RunApplication("-d", filePath);
+
+            if (!result.Success)
+            {
+                return result;
+            }
+
+            try
+            {
+                if (!string.Equals(Path.GetFullPath(outputFile),
+                    Path.GetFullPath(finalOutputFile),
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    File.Move(outputFile, finalOutputFile);
+                }
+            }
+            catch (Exception ex)
+            {
+                return CreateError(ex.Message);
+            }
+
+            return result;
         }
 
 
-        public List<ProcessResult> CompressFolder(string folderPath)
+        public List<ProcessResult> CompressFolder(string folderPath, string outputPath = "")
         {
             List<ProcessResult> results = new List<ProcessResult>();
 
@@ -160,7 +211,7 @@ namespace HuffmanGUI.Backend
                         continue;
                     }
 
-                    results.Add(CompressFile(file));
+                    results.Add(CompressFile(file, outputPath));
                 }
 
                 if (results.Count == 0)
