@@ -69,11 +69,14 @@ if (rbFile.Checked)
                 MessageBox.Show("Please select a file first.");
                 return;
             }
-
+            lblStatus.Text = "Processing...";
+            lblStatus.Refresh();
             ProcessResult result = backend.CompressFile(txtInputPath.Text, txtOutputPath.Text);
 
             if (result.Success)
             {
+                lblStatus.Text = "Compression successful";
+                lblStatus.ForeColor = Color.Green;
                 MessageBox.Show(
                     "Compression completed successfully!\n\n" + result.Output,
                     "Success"
@@ -81,6 +84,8 @@ if (rbFile.Checked)
             }
             else
             {
+                lblStatus.Text = "Compression failed";
+                lblStatus.ForeColor = Color.Red;
                 MessageBox.Show(
                     "Compression failed!\n\n" +
                     "Exit Code: " + result.ExitCode + "\n" +
@@ -111,7 +116,9 @@ if (rbFile.Checked)
                 MessageBox.Show("Please select a folder first.");
                 return;
             }
-
+            lblStatus.Text = "Processing...";
+            lblStatus.ForeColor = Color.Black;
+            lblStatus.Refresh();
             List<ProcessResult> results =
                backend.CompressFolder(txtInputPath.Text, txtOutputPath.Text);
 
@@ -138,10 +145,26 @@ if (rbFile.Checked)
 
             if (results.Count == 0)
             {
+                lblStatus.Text = "No files found";
+                lblStatus.ForeColor = Color.Red;
                 MessageBox.Show("No files found to compress.");
                 return;
             }
-
+            if (failed == 0)
+            {
+                lblStatus.Text = "Folder compression successful";
+                lblStatus.ForeColor = Color.Green;
+            }
+            else if (successful == 0)
+            {
+                lblStatus.Text = "Folder compression failed";
+                lblStatus.ForeColor = Color.Red;
+            }
+            else
+            {
+                lblStatus.Text = "Folder compression completed with errors";
+                lblStatus.ForeColor = Color.Orange;
+            }
             MessageBox.Show(
                 "Successful: " + successful + "\n" +
                 "Failed: " + failed + "\n\n" +
@@ -164,11 +187,15 @@ if (string.IsNullOrWhiteSpace(txtInputPath.Text))
                 MessageBox.Show("Please select a compressed file first.");
                 return;
             }
-
+            lblStatus.Text = "Processing...";
+            lblStatus.ForeColor = Color.Black;
+            lblStatus.Refresh();
             ProcessResult result = backend.DecompressFile(txtInputPath.Text, txtOutputPath.Text);
 
             if (result.Success)
             {
+                lblStatus.Text = "Decompression successful";
+                lblStatus.ForeColor = Color.Green;
                 MessageBox.Show(
                     "Decompression successful!\n" + result.Output,
                     "Success"
@@ -176,6 +203,8 @@ if (string.IsNullOrWhiteSpace(txtInputPath.Text))
             }
             else
             {
+                lblStatus.Text = "Decompression failed";
+                lblStatus.ForeColor = Color.Red;
                 string errorMessage = string.IsNullOrWhiteSpace(result.Error)
                     ? result.Output
                     : result.Error + "\n" + result.Output;
