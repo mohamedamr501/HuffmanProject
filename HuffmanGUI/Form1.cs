@@ -172,6 +172,69 @@ if (rbFile.Checked)
                 "Compression Results"
             );
         }
+        private void btnDecompressFolder_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtInputPath.Text))
+            {
+                MessageBox.Show("Please select a folder first.");
+                return;
+            }
+            lblStatus.Text = "Processing...";
+            lblStatus.ForeColor = Color.Black;
+            lblStatus.Refresh();
+            List<ProcessResult> results =
+               backend.DecompressFolder(txtInputPath.Text, txtOutputPath.Text);
+
+            int successful = 0;
+            int failed = 0;
+            string details = "";
+
+            foreach (ProcessResult result in results)
+            {
+                if (result.Success)
+                {
+                    successful++;
+                }
+                else
+                {
+                    failed++;
+
+                    details +=
+                        "Exit Code: " + result.ExitCode + "\n" +
+                        "Error: " + result.Error + "\n" +
+                        "Output: " + result.Output + "\n\n";
+                }
+            }
+
+            if (results.Count == 0)
+            {
+                lblStatus.Text = "No files found";
+                lblStatus.ForeColor = Color.Red;
+                MessageBox.Show("No files found to decompress.");
+                return;
+            }
+            if (failed == 0)
+            {
+                lblStatus.Text = "Folder decompression successful";
+                lblStatus.ForeColor = Color.Green;
+            }
+            else if (successful == 0)
+            {
+                lblStatus.Text = "Folder compression failed";
+                lblStatus.ForeColor = Color.Red;
+            }
+            else
+            {
+                lblStatus.Text = "Folder decompression completed with errors";
+                lblStatus.ForeColor = Color.Orange;
+            }
+            MessageBox.Show(
+                "Successful: " + successful + "\n" +
+                "Failed: " + failed + "\n\n" +
+                details,
+                "Decompression Results"
+            );
+        }
 
         private void Form1_Load(object sender, EventArgs e)
         {
@@ -182,7 +245,12 @@ if (rbFile.Checked)
 
         private void btnDecompress_Click(object sender, EventArgs e)
         {
-if (string.IsNullOrWhiteSpace(txtInputPath.Text))
+            if (rbFolder.Checked)
+            {
+                btnDecompressFolder_Click(sender, e);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtInputPath.Text))
             {
                 MessageBox.Show("Please select a compressed file first.");
                 return;

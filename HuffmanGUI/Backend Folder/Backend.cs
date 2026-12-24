@@ -226,7 +226,40 @@ namespace HuffmanGUI.Backend
 
             return results;
         }
+        public List<ProcessResult> DecompressFolder(string folderPath, string outputPath = "")
+        {
+            List<ProcessResult> results = new List<ProcessResult>();
 
+            if (string.IsNullOrWhiteSpace(folderPath) ||
+                !Directory.Exists(folderPath))
+            {
+                results.Add(CreateError("Folder not found."));
+                return results;
+            }
+
+            try
+            {
+                string[] files = Directory.GetFiles(folderPath, "*.com");
+
+                foreach (string file in files)
+                {
+
+
+                    results.Add(DecompressFile(file, outputPath));
+                }
+
+                if (results.Count == 0)
+                {
+                    results.Add(CreateError("No files found to decompress."));
+                }
+            }
+            catch (Exception ex)
+            {
+                results.Add(CreateError(ex.Message));
+            }
+
+            return results;
+        }
         private ProcessResult CreateError(string message)
         {
             return new ProcessResult
